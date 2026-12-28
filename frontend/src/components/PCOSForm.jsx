@@ -4,7 +4,7 @@ import api from '../api';
 function PCOSForm({ token }) {
   const [formData, setFormData] = useState({
     age: 25, weight: 60, height: 160,
-    cycle_regular: true, cycle_length: 28, marriage_years: 0,
+    cycle_regular: true, cycle_length: 5, marriage_years: 0,
     pregnant: false, weight_gain: false, hair_growth: false,
     skin_darkening: false, hair_loss: false, pimples: false,
     fast_food: false, exercise: true
@@ -79,7 +79,7 @@ function PCOSForm({ token }) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-500 mb-1">Cycle Length (days)</label>
+            <label className="block text-xs font-semibold text-gray-500 mb-1">Period Duration (days)</label>
             <input type="number" name="cycle_length" value={formData.cycle_length} onChange={handleChange}
               className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-pink-500" />
           </div>

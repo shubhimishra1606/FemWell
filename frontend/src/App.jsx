@@ -3,6 +3,7 @@ import Login from './components/Login';
 import Signup from './components/Signup';
 import PCOSForm from './components/PCOSForm';
 import AnemiaForm from './components/AnemiaForm';
+import History from './components/History';
 
 function App() {
   const [token, setToken] = useState(localStorage.getItem('token') || '');
@@ -67,9 +68,19 @@ function App() {
           >
             Anemia Check
           </button>
+                    <button
+            onClick={() => setActiveTab('history')}
+            className={`flex-1 py-3 rounded-xl font-semibold transition ${
+              activeTab === 'history' ? 'bg-pink-600 text-white' : 'bg-white text-gray-400'
+            }`}
+          >
+            History
+          </button>
         </div>
 
-        {activeTab === 'pcos' ? <PCOSForm token={token} /> : <AnemiaForm token={token} />}
+                {activeTab === 'pcos' && <PCOSForm token={token} />}
+        {activeTab === 'anemia' && <AnemiaForm token={token} />}
+        {activeTab === 'history' && <History token={token} />}
       </div>
     </div>
   );

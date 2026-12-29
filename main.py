@@ -178,3 +178,21 @@ def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depend
     access_token = auth.create_access_token(data={"sub": user.email, "user_id": user.id})
     
     return {"access_token": access_token, "token_type": "bearer"}
+
+@app.get('/history')
+def get_history(current_user: models_db.User = Depends(get_current_user), db: Session = Depends(get_db)):
+    records = (
+        db.query(models_db.PredictionHistory)
+        .filter(models_db.PredictionHistory.user_id == current_user.id)
+        .order_by(models_db.PredictionHistory.created_at.desc())
+        .all()
+    )
+    return [
+        {
+            "id": r.id,
+            "condition": r.condition_type,
+            "result": r.result,
+            "created_at": r.created_at.isoformat() + "Z",
+        }
+        for r in records
+    ]
